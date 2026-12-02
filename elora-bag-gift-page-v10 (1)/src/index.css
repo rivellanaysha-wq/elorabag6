@@ -1,0 +1,65 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: #fcf4e9;
+  color: #3b241c;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.input-field {
+  @apply w-full rounded-xl border border-cocoa/15 bg-white px-4 py-3 text-sm text-cocoa placeholder:text-muted/70 outline-none;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.input-field:focus {
+  @apply border-terracotta;
+  box-shadow: 0 0 0 3px rgba(153, 42, 14, 0.12);
+}
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50;
+  transition: background-color 150ms ease-out, transform 120ms ease-out;
+}
+.btn-primary:hover:not(:disabled) {
+  @apply bg-terracotta-dark;
+}
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-terracotta px-6 py-3 text-sm font-semibold text-terracotta disabled:cursor-not-allowed disabled:opacity-50;
+  transition: background-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
+}
+.btn-outline:hover:not(:disabled) {
+  @apply bg-terracotta text-white;
+}
+.btn-outline:active:not(:disabled) {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
